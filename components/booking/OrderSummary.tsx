@@ -1,19 +1,16 @@
-import React from "react";
 import Image from "next/image";
 
 interface BookingDetails {
   propertyName: string;
-  price: number;
-  bookingFee: number;
-  totalNights: number;
   startDate: string;
+  totalNights: number;
+  bookingFee: number;
+  price: number;
 }
 
-interface OrderSummaryProps {
-  bookingDetails: BookingDetails;
-}
-
-const OrderSummary: React.FC<OrderSummaryProps> = ({ bookingDetails }) => (
+const OrderSummary: React.FC<{ bookingDetails: BookingDetails }> = ({
+  bookingDetails,
+}) => (
   <div className="bg-white p-6 shadow-md rounded-lg">
     <h2 className="text-xl font-semibold">Review Order Details</h2>
     <div className="flex items-center mt-4">
